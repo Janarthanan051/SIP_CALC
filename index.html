@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Calculator - Investment Planning Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.8.2/docx.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 SIP Calculator</h1>
+            <p class="subtitle">Plan Your Systematic Investment Plan</p>
+        </header>
+
+        <div class="calculator-section">
+            <div class="input-section">
+                <h2>Investment Details</h2>
+                
+                <div class="input-group">
+                    <label for="monthlyInvestment">Monthly Investment (₹)</label>
+                    <input type="number" id="monthlyInvestment" value="5000" min="100" step="500">
+                    <input type="range" id="monthlyInvestmentSlider" value="5000" min="100" max="100000" step="500">
+                </div>
+
+                <div class="input-group">
+                    <label for="timePeriod">Investment Period (Years)</label>
+                    <input type="number" id="timePeriod" value="10" min="1" max="40" step="1">
+                    <input type="range" id="timePeriodSlider" value="10" min="1" max="40" step="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="expectedReturn">Expected Annual Return (%)</label>
+                    <input type="number" id="expectedReturn" value="12" min="1" max="30" step="0.5">
+                    <input type="range" id="expectedReturnSlider" value="12" min="1" max="30" step="0.5">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateSIP()">Calculate</button>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Investment Summary</h2>
+                
+                <div id="resultCards" class="result-cards">
+                    <div class="result-card">
+                        <div class="result-label">Total Investment</div>
+                        <div class="result-value" id="totalInvestment">₹0</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-label">Estimated Returns</div>
+                        <div class="result-value" id="estimatedReturns">₹0</div>
+                    </div>
+                    
+                    <div class="result-card highlight">
+                        <div class="result-label">Total Value</div>
+                        <div class="result-value" id="totalValue">₹0</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="sipChart"></canvas>
+                </div>
+
+                <div class="export-section">
+                    <h3>Export Report</h3>
+                    <div class="export-buttons">
+                        <button class="export-btn pdf-btn" onclick="exportToPDF()">
+                            📄 Download PDF
+                        </button>
+                        <button class="export-btn docx-btn" onclick="exportToDOCX()">
+                            📝 Download DOCX
+                        </button>
+                        <button class="export-btn img-btn" onclick="exportToImage()">
+                            🖼️ Download Image
+                        </button>
+                    </div>
+                </div>
+
+                <div class="yearly-breakdown" id="yearlyBreakdown">
+                    <h3>Year-wise Breakdown</h3>
+                    <div class="table-container">
+                        <table id="breakdownTable">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Invested Amount</th>
+                                    <th>Estimated Returns</th>
+                                    <th>Total Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="breakdownTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 SIP Calculator | For educational purposes only</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
